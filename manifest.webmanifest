@@ -1,0 +1,18 @@
+{
+  "name": "Rewmi — Ensemble, veillons",
+  "short_name": "Rewmi",
+  "description": "S'informer, signaler un danger et prendre soin de son quartier.",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f1",
+  "theme_color": "#123f36",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123f36">
+  <meta name="description" content="Rewmi — s'informer, signaler un danger et prendre soin de son quartier.">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css?v=copilot-agent-live">
+  <title>Rewmi — Ensemble, veillons</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Rewmi, accueil">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span><strong>Rewmi</strong><small data-i18n="brandLine">Ensemble, veillons</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="sound-button" id="readPage" type="button" aria-label="Lire les consignes à voix haute"><span aria-hidden="true">◖</span><span data-i18n="listen">Écouter</span></button>
+      <label class="sr-only" for="language" data-i18n="languageLabel">Langue</label>
+      <select class="language" id="language" aria-label="Choisir la langue">
+        <option value="fr">FR · Français</option>
+        <option value="wo">WO · Wolof</option>
+        <option value="fuc">FUC · Pulaar</option>
+        <option value="srr">SRR · Seereer</option>
+        <option value="en">EN · English</option>
+      </select>
+    </div>
+  </header>
+  <div class="localization-note" role="note">Traductions wolof, pulaar et seereer en test : faites-les valider par des locuteurs natifs avant tout usage d’urgence.</div>
+
+  <main>
+    <section class="hero app-home" id="welcome" aria-labelledby="appTitle">
+      <header class="app-header">
+        <div class="app-brand">
+          <span class="app-brand-mark">R</span>
+          <div><strong>Rewmi</strong><small>Je xoolante ak xew-xew</small></div>
+        </div>
+        <div class="role-switch" aria-label="Choisir l'expérience">
+          <button class="active" type="button" data-role="citizen">Citoyen</button>
+          <button type="button" data-role="professional">Service public</button>
+        </div>
+        <div class="app-header-actions">
+          <button type="button" data-popup="Recherche" data-popup-text="Recherche à venir : alertes, quartiers et services publics." aria-label="Rechercher">⌕</button>
+          <button type="button" data-popup="Notifications" data-popup-text="2 mises à jour près de Dakar." aria-label="Notifications"><span class="bell-icon" aria-hidden="true">🔔</span><span class="notification-dot"></span></button>
+          <button class="app-avatar" type="button" data-popup="Mon profil" data-popup-text="Gérez vos signalements, favoris et préférences de confidentialité." aria-label="Ouvrir le profil">M</button>
+        </div>
+      </header>
+
+      <div class="app-content citizen-view">
+        <div class="citizen-top">
+          <div class="app-greeting">
+            <p>Bonjour, Mamadou <span aria-hidden="true">👋🏿</span></p>
+            <h1 id="appTitle">On peut t’aider ?</h1>
+          </div>
+          <div class="emergency-shortcut datetime-shortcut">
+            <span class="datetime-date" id="currentDate">--</span>
+            <strong class="datetime-time" id="currentTime">--:--</strong>
+            <small>Maintenant</small>
+          </div>
+        </div>
+
+        <form class="rewmi-agent-search" id="rewmiAgentSearch">
+          <span aria-hidden="true">✦</span>
+          <label class="sr-only" for="rewmiAgentQuestion">Demander à l'assistant Rewmi</label>
+          <input id="rewmiAgentQuestion" maxlength="500" autocomplete="off" placeholder="À qui dois-je m’adresser ?">
+          <button type="submit" aria-label="Demander à l'assistant">➤</button>
+        </form>
+        <div class="rewmi-agent-consent" id="rewmiAgentConsent" hidden>
+          <div><strong>Autoriser Copilot ?</strong><p>La question et un contexte Rewmi non sensible peuvent être envoyés à Copilot pour vous orienter.</p></div>
+          <button type="button" id="rewmiAgentAllow">Autoriser</button>
+          <button type="button" id="rewmiAgentCancel">Plus tard</button>
+        </div>
+
+        <button class="location-pill" id="locateNeighborhood" type="button" data-popup="Localisation" data-popup-text="Position actuelle : Dakar, Sénégal. Utilisez la localisation après accord.">
+          <span aria-hidden="true">⌖</span><strong>Dakar, Sénégal</strong><small>Modifier</small>
+        </button>
+
+        <div class="quick-actions" aria-label="Actions principales">
+          <button class="primary-report" id="homeReportButton" type="button">
+            <span class="quick-icon" aria-hidden="true">＋</span><span><strong>Signaler</strong><small>Photo · voix · texte</small></span>
+          </button>
+          <button type="button" data-popup="Carte" data-popup-text="Carte communautaire et points de services publics.">
+            <span class="quick-icon sage" aria-hidden="true">⌖</span><span><strong>Carte</strong><small>Autour de moi</small></span>
+          </button>
+          <button type="button" data-popup="Services" data-popup-text="Police, gendarmerie, pompiers, santé, mairie et autres services publics.">
+            <span class="quick-icon yellow" aria-hidden="true">✦</span><span><strong>Services</strong><small>Qui appeler ?</small></span>
+          </button>
+        </div>
+
+        <div class="situation-grid">
+          <article class="feature-alert" data-popup="Alerte vérifiée" data-popup-text="Une route est temporairement difficile près du marché central. Consultez les autorités locales avant déplacement." tabindex="0">
+            <div class="feature-alert-art" aria-hidden="true"><div class="art-sun"></div><div class="art-market">marché</div><div class="art-road"></div></div>
+            <div class="feature-alert-copy">
+              <div class="alert-label"><span></span> Vigilance locale</div>
+              <h3>Route difficile près du marché</h3>
+              <p>Contournement conseillé ce matin.</p>
+              <div class="alert-meta"><span>Il y a 18 min</span><span>1,8 km</span></div>
+            </div>
+          </article>
+          <aside class="services-rail">
+            <div class="rail-head"><strong>Services utiles</strong><button type="button" data-popup="Annuaire" data-popup-text="L'annuaire officiel doit être validé avec les administrations concernées avant mise en production.">Tout voir</button></div>
+            <button type="button" data-popup="Pompiers" data-popup-text="En cas d'urgence : appelez les services d'urgence appropriés."><span class="service-badge red">18</span><span><strong>Sapeurs-pompiers</strong><small>Incendie · secours</small></span><b>›</b></button>
+            <button type="button" data-popup="Santé" data-popup-text="Urgence sanitaire : 15/112 selon disponibilité locale et couverture."><span class="service-badge blue">15</span><span><strong>SAMU / santé</strong><small>Urgence médicale</small></span><b>›</b></button>
+            <button type="button" data-popup="Mairie" data-popup-text="Voirie, éclairage, marchés, déchets et services municipaux."><span class="service-badge gold">M</span><span><strong>Mairie</strong><small>Services locaux</small></span><b>›</b></button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="app-content professional-view" hidden>
+        <div class="pro-heading">
+          <div><p>Centre opérationnel · Dakar</p><h1 id="proTitle">Situation du moment</h1></div>
+          <button type="button" data-popup="Changer d'entité" data-popup-text="Sélection officielle des services, unités et périmètres après authentification.">Police nationale <span>⌄</span></button>
+        </div>
+        <div class="pro-kpis">
+          <div><span class="kpi-dot red"></span><small>Urgents</small><strong>3</strong></div>
+          <div><span class="kpi-dot amber"></span><small>À qualifier</small><strong>12</strong></div>
+          <div><span class="kpi-dot green"></span><small>En traitement</small><strong>8</strong></div>
+          <div><span class="kpi-dot blue"></span><small>Résolus aujourd'hui</small><strong>27</strong></div>
+        </div>
+        <div class="pro-grid">
+          <section class="incident-board" id="incidentBoard">
+            <div class="board-head"><strong>File des incidents</strong><button type="button" data-popup="Filtres" data-popup-text="Filtres par priorité, service, commune, période et statut.">Filtrer</button></div>
+            <div class="incident-row urgent"><span class="incident-state">Urgent</span><div><strong>Incident routier — Sacré-Cœur</strong><small>Reçu il y a 4 min · photo · anonymisé</small></div><button type="button" data-popup="Prendre en charge" data-popup-text="Cette action nécessite un compte professionnel authentifié et des droits vérifiés.">Prendre en charge</button></div>
+            <div class="incident-row"><span class="incident-state amber">À qualifier</span><div><strong>Nuisance / voie publique — Médina</strong><small>Reçu il y a 11 min · texte</small></div><button type="button" data-popup="Ouvrir le dossier" data-popup-text="Dossier opérationnel et historique de transmission.">Ouvrir</button></div>
+            <div class="incident-row"><span class="incident-state blue">Transféré</span><div><strong>Débordement sanitaire — Pikine</strong><small>Transmis à la cellule santé · il y a 23 min</small></div><button type="button" data-popup="Suivi" data-popup-text="Suivi inter-services et accusé de prise en charge.">Suivi</button></div>
+          </section>
+          <aside class="partner-panel">
+            <strong>Réseau partenaires</strong>
+            <div class="partner-list">
+              <span><i class="partner-icon navy">PN</i>Police nationale</span>
+              <span><i class="partner-icon navy">GN</i>Gendarmerie</span>
+              <span><i class="partner-icon navy">GNS</i>Garde nationale</span>
+              <span><i class="partner-icon red">SP</i>Sapeurs-pompiers</span>
+              <span><i class="partner-icon green">MV</i>Mairies</span>
+              <span><i class="partner-icon gold">DC</i>Douanes</span>
+              <span><i class="partner-icon green">EF</i>Eaux & forêts</span>
+              <span><i class="partner-icon blue">PC</i>Protection civile / ORSEC</span>
+            </div>
+            <p>Intégrations officielles à activer après convention et authentification.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="rewmi-popup" id="rewmiActionDialog" aria-labelledby="rewmiPopupTitle">
+      <form method="dialog" class="rewmi-popup-card">
+        <button class="rewmi-popup-close" value="close" aria-label="Fermer">×</button>
+        <div class="rewmi-popup-icon" aria-hidden="true">R</div>
+        <h2 id="rewmiPopupTitle">Rewmi</h2>
+        <p id="rewmiPopupText"></p>
+        <button class="rewmi-popup-ok" value="close">OK</button>
+      </form>
+    </dialog>
+
+    <dialog class="rewmi-agent-popup" id="rewmiAgentDialog" aria-labelledby="rewmiAgentTitle">
+      <div class="rewmi-agent-card">
+        <button type="button" id="closeRewmiAgent" aria-label="Fermer">×</button>
+        <div class="rewmi-agent-mark" aria-hidden="true">✦</div>
+        <p class="rewmi-agent-kicker">Agent Rewmi</p>
+        <h2 id="rewmiAgentTitle">Comment puis-je vous orienter ?</h2>
+        <p class="rewmi-agent-question" id="rewmiAgentQuestionText"></p>
+        <div class="rewmi-agent-answer" id="rewmiAgentAnswer" role="status" aria-live="polite">Préparation de la réponse…</div>
+      </div>
+    </dialog>
+
+    <dialog class="report-chat" id="rewmiReportDialog" aria-labelledby="reportChatTitle">
+      <form id="rewmiReportWizard" class="report-chat-shell">
+        <header class="chat-header">
+          <button type="button" id="closeReportWizard" class="chat-back" aria-label="Fermer">‹</button>
+          <span class="chat-avatar">R</span>
+          <div><h2 id="reportChatTitle">Nouveau signalement</h2><small>Rewmi · sécurisé</small></div>
+          <button type="button" class="chat-menu" aria-label="Options">⋮</button>
+        </header>
+        <div class="chat-day">AUJOURD'HUI</div>
+        <div class="chat-scroll">
+          <div class="chat-bubble incoming">Dites-nous ce qui se passe. Vous pouvez rester anonyme.</div>
+          <div class="chat-bubble outgoing">
+            <fieldset class="wizard-categories">
+              <legend>Type d'incident</legend>
+              <label><input type="radio" name="category" value="road" checked><span>🛣️ Route</span></label>
+              <label><input type="radio" name="category" value="security"><span>🛟 Sécurité</span></label>
+              <label><input type="radio" name="category" value="fire"><span>🔥 Incendie</span></label>
+              <label><input type="radio" name="category" value="health"><span>🩺 Santé</span></label>
+            </fieldset>
+            <fieldset class="wizard-urgency">
+              <legend>Quand ?</legend>
+              <label><input type="radio" name="urgency" value="now"><span>Maintenant</span></label>
+              <label><input type="radio" name="urgency" value="soon" checked><span>Bientôt</span></label>
+              <label><input type="radio" name="urgency" value="observe"><span>À surveiller</span></label>
+            </fieldset>
+          </div>
+          <label class="chat-consent anonymous-option"><input type="checkbox" name="anonymous" checked> Rester anonyme</label>
+          <p class="wizard-status" id="wizardStatus" role="status"></p>
+        </div>
+        <div class="attachment-tray" id="attachmentTray" hidden>
+          <button type="button" data-attach="document"><i class="attach-icon blue">▤</i><span>Document</span></button>
+          <button type="button" data-attach="camera"><i class="attach-icon coral">▣</i><span>Caméra</span></button>
+          <button type="button" data-attach="gallery"><i class="attach-icon purple">▧</i><span>Galerie</span></button>
+          <button type="button" data-attach="audio"><i class="attach-icon orange">●</i><span>Audio</span></button>
+          <button type="button" id="attachmentLocation"><i class="attach-icon green">⌖</i><span>Position</span></button>
+          <button type="button" data-attach="contact"><i class="attach-icon navy">♟</i><span>Contact</span></button>
+          <button type="button" data-attach="poll"><i class="attach-icon yellow">≡</i><span>Sondage</span></button>
+        </div>
+        <div class="poll-builder" id="pollBuilder" hidden>
+          <strong>Créer un sondage</strong>
+          <input name="poll_question" maxlength="100" placeholder="Question">
+          <input name="poll_option_1" maxlength="60" placeholder="Option 1">
+          <input name="poll_option_2" maxlength="60" placeholder="Option 2">
+          <button type="button" id="addPollToMessage">Ajouter au message</button>
+        </div>
+        <div class="chat-compose">
+          <button type="button" id="chatAttach" class="chat-add" aria-label="Ajouter une pièce jointe">＋</button>
+          <div class="chat-input" contenteditable="true" role="textbox" aria-label="Message" data-placeholder="Message"></div>
+          <button type="button" id="chatEmoji" aria-label="Émoji">☺</button>
+          <button type="button" class="chat-send" id="chatMic" aria-label="Dictée vocale">●</button>
+        </div>
+        <input class="sr-only" type="file" name="media_photo" id="mediaPhoto" accept="image/*" capture="environment">
+        <input class="sr-only" type="file" name="media_gallery" id="mediaGallery" accept="image/*,video/*">
+        <input class="sr-only" type="file" name="media_video" id="mediaVideo" accept="video/mp4,video/webm,video/quicktime">
+        <input class="sr-only" type="file" name="media_audio" accept="audio/*">
+        <input class="sr-only" type="file" name="media_document" id="mediaDocument" accept="application/pdf,text/plain">
+      </form>
+    </dialog>
+
+    <section class="emergency section-wrap" aria-labelledby="emergencyTitle">
+      <div class="emergency-copy">
+        <span class="emergency-icon" aria-hidden="true">!</span>
+        <div><h2 id="emergencyTitle" data-i18n="emergencyTitle">Danger immédiat ?</h2><p data-i18n="emergencyText">N’attendez pas une réponse dans l’application. Appelez directement les secours.</p></div>
+      </div>
+      <div class="emergency-actions" id="emergencyContacts" aria-label="Appeler les secours"></div>
+      <p class="number-note" data-i18n="numberNote">Numéros indicatifs : disponibilité et couverture à confirmer auprès des autorités.</p>
+    </section>
+
+    <section class="section-wrap neighborhood" id="neighborhood" aria-labelledby="neighborhoodTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow" data-i18n="community">La communauté</div><h2 id="neighborhoodTitle" data-i18n="neighborhoodTitle">Veillons sur notre quartier</h2><p data-i18n="neighborhoodIntro">Des repères utiles, des gestes qui protègent, un même esprit d’entraide.</p></div>
+      </div>
+      <div class="filter-row">
+        <div class="locality-heading">
+          <div><div class="eyebrow" data-i18n="localityTitle">Ma localité</div><p data-i18n="localityIntro">Choisissez votre zone du plus grand au plus précis.</p></div>
+          <span class="demo-tag"><span aria-hidden="true">●</span> <span data-i18n="demoMode">Exemples — pas d'alertes réelles</span></span>
+        </div>
+        <div class="locality-grid" id="localityFilters">
+          <div><label class="filter-label" for="localityRegion" data-i18n="region">Région</label><select id="localityRegion"></select></div>
+          <div><label class="filter-label" for="localityDepartment" data-i18n="department">Département</label><select id="localityDepartment" disabled></select></div>
+          <div><label class="filter-label" for="localityCommune" data-i18n="commune">Commune / ville</label><input id="localityCommune" type="search" maxlength="80" data-i18n-placeholder="communePlaceholder" placeholder="Saisir une commune"></div>
+          <div><label class="filter-label" for="localityVillage" data-i18n="locality">Quartier / village</label><input id="localityVillage" type="search" maxlength="100" data-i18n-placeholder="localityPlaceholder" placeholder="Saisir un quartier ou village"></div>
+        </div>
+        <p class="filter-help" data-i18n="territoryNote">Les régions et départements sont proposés; les communes et quartiers/villages sont à saisir.</p>
+        <span class="filter-help" data-i18n="sampleNotice">Les cartes ci-dessous sont fictives.</span>
+      </div>
+      <section class="map-panel" aria-labelledby="mapTitle">
+        <div class="map-heading">
+          <div><div class="panel-kicker" data-i18n="mapKicker">Autour de vous</div><h3 id="mapTitle" data-i18n="mapTitle">Carte de ma position</h3></div>
+          <button class="button map-button" id="locateMapButton" type="button"><span aria-hidden="true">⌖</span><span data-i18n="locateMe">Me localiser</span></button>
+        </div>
+        <p class="map-privacy" data-i18n="mapPrivacy">La position n’est demandée qu’après votre clic. OpenStreetMap reçoit vos coordonnées pour charger la carte; Rewmi ne les enregistre pas.</p>
+        <p class="map-status" id="mapStatus" role="status" aria-live="polite"></p>
+        <div class="map-frame" id="mapFrame" hidden>
+          <div id="mapEmbed"></div>
+          <div class="map-attribution"><span data-i18n="mapCredit">Carte © OpenStreetMap</span><a id="openMapLink" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer" data-i18n="openMap">Ouvrir en grand</a></div>
+        </div>
+      </section>
+      <div class="community-grid">
+        <section class="panel alert-panel" aria-labelledby="feedTitle">
+          <div class="panel-heading"><div><div class="panel-kicker" data-i18n="localInfo">Infos locales</div><h3 id="feedTitle" data-i18n="latestUpdates">À savoir</h3></div><span class="counter" id="alertCount">0</span></div>
+          <div class="alert-list" id="alertList" aria-live="polite"></div>
+        </section>
+        <section class="panel awareness-panel" id="awareness" aria-labelledby="awarenessTitle">
+          <div class="panel-heading"><div><div class="panel-kicker" data-i18n="learnTogether">On apprend ensemble</div><h3 id="awarenessTitle" data-i18n="safetyTips">Les bons gestes</h3></div><span class="heading-emoji" aria-hidden="true">✳</span></div>
+          <div class="campaign-list" id="campaignList"></div>
+          <p class="campaign-footnote" data-i18n="campaignNote">Des gestes simples, à partager en famille.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="report-section" id="report" aria-labelledby="reportTitle">
+      <div class="report-intro">
+        <div class="eyebrow eyebrow-light" data-i18n="takeAction">Agir ensemble</div>
+        <h2 id="reportTitle" data-i18n="reportTitle">Un danger ?<br>Envoie une alerte.</h2>
+        <p data-i18n="reportIntro">Tu peux écrire, prendre une photo ou enregistrer un message. L’alerte est gardée sur cet ordinateur.</p>
+        <div class="privacy-note"><span aria-hidden="true">⌂</span><span data-i18n="localPrivacy">Ton signalement reste sur cet ordinateur (base non chiffrée) et n’est pas publié.</span></div>
+      </div>
+      <form class="report-form" id="reportForm">
+        <section class="media-picker" aria-labelledby="mediaTitle">
+          <div class="media-heading"><div><h3 id="mediaTitle" data-i18n="mediaTitle">Envoie vite, sans écrire</h3><p data-i18n="mediaIntro">Choisis une photo, un message vocal ou une courte vidéo.</p></div><span class="fast-badge" data-i18n="quick">Rapide</span></div>
+          <div class="media-grid">
+            <button class="media-card photo-card" id="photoButton" type="button"><span class="media-icon" aria-hidden="true">▧</span><strong data-i18n="photo">Photo</strong><small data-i18n="photoHint">Prendre ou choisir</small></button>
+            <button class="media-card audio-card" id="audioButton" type="button"><span class="media-icon" aria-hidden="true">●</span><strong data-i18n="audio">Message vocal</strong><small data-i18n="audioHint">Enregistrer · 60 s max</small></button>
+            <button class="media-card video-card" id="videoButton" type="button"><span class="media-icon" aria-hidden="true">▶</span><strong data-i18n="video">Vidéo</strong><small data-i18n="videoHint">Filmer · 30 s max</small></button>
+          </div>
+          <div class="media-imports">
+            <button type="button" class="text-button" id="photoImport" data-i18n="choosePhoto">Choisir une photo</button>
+            <button type="button" class="text-button" id="audioImport" data-i18n="chooseAudio">Choisir un audio</button>
+            <button type="button" class="text-button" id="videoImport" data-i18n="chooseVideo">Choisir une vidéo</button>
+          </div>
+          <input class="sr-only" type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment" tabindex="-1" aria-hidden="true">
+          <input class="sr-only" type="file" id="audioInput" accept="audio/*" tabindex="-1" aria-hidden="true">
+          <input class="sr-only" type="file" id="videoInput" accept="video/mp4,video/webm,video/quicktime,video/3gpp" capture="environment" tabindex="-1" aria-hidden="true">
+          <div class="media-preview" id="mediaPreview" aria-live="polite"></div>
+          <p class="media-privacy" data-i18n="mediaPrivacy">Médias stockés localement, sans chiffrement. Aucun média n’est partagé avec Copilot sans votre accord.</p>
+        </section>
+
+        <details class="text-details" id="textDetails">
+          <summary data-i18n="addDetails">Ajouter quelques précisions (facultatif)</summary>
+          <fieldset class="category-field"><legend data-i18n="whatHappened">Que se passe-t-il ?</legend><div class="category-grid" id="categoryGrid"></div></fieldset>
+          <label class="form-label" for="reportTitleInput" data-i18n="shortTitle">En quelques mots</label>
+          <input id="reportTitleInput" name="title" maxlength="100" placeholder="Ex. : Eau sur la route" data-i18n-placeholder="titlePlaceholder">
+          <label class="form-label" for="reportDescription" data-i18n="details">Un peu plus de détails</label>
+          <textarea id="reportDescription" name="description" maxlength="420" rows="3" placeholder="Décris le danger, sans donner de nom." data-i18n-placeholder="detailsPlaceholder"></textarea>
+          <div class="location-grid">
+            <div><label class="form-label" for="reportRegion" data-i18n="region">Région</label><select id="reportRegion" name="region"></select></div>
+            <div><label class="form-label" for="reportDepartment" data-i18n="department">Département</label><select id="reportDepartment" name="department" disabled></select></div>
+          </div>
+          <div class="location-grid">
+            <div><label class="form-label" for="reportCity" data-i18n="commune">Commune / ville</label><input id="reportCity" name="city" maxlength="80" data-i18n-placeholder="communePlaceholder" placeholder="Saisir une commune"></div>
+            <div><label class="form-label" for="reportArea" data-i18n="locality">Quartier / village</label><input id="reportArea" name="area" maxlength="100" data-i18n-placeholder="localityPlaceholder" placeholder="Saisir un quartier ou village"></div>
+          </div>
+        </details>
+        <label class="safety-check"><input type="checkbox" name="safety_ack" required><span data-i18n="safetyRule">Je n’ajoute pas d’informations personnelles. Si quelqu’un est en danger maintenant, j’appelle les secours.</span></label>
+        <button class="button button-submit" type="submit"><span aria-hidden="true">↗</span><span data-i18n="sendReport">Enregistrer l’alerte</span></button>
+        <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+    <section class="after-submit" id="afterSubmit" aria-labelledby="copilotTitle" hidden>
+      <div class="saved-state"><span class="saved-icon" aria-hidden="true">✓</span><div><h3 data-i18n="savedTitle">Alerte enregistrée</h3><p data-i18n="savedText">Elle reste sur cet ordinateur. Les secours ne sont pas prévenus.</p></div></div>
+      <div class="copilot-panel">
+        <div class="copilot-heading"><span class="copilot-mark" aria-hidden="true">✦</span><div><h3 id="copilotTitle" data-i18n="copilotTitle">Copilot vous accompagne</h3><p data-i18n="copilotIntro">Demandez de l’aide pour clarifier l’alerte ou réfléchir aux prochaines étapes.</p></div></div>
+        <p class="copilot-disclosure" data-i18n="copilotDisclosure">Copilot reçoit votre résumé seulement si vous l’autorisez. L’envoi des médias demande un accord séparé.</p>
+        <label class="consent-option"><input id="shareSummary" type="checkbox"><span data-i18n="shareSummary">J’autorise l’envoi du résumé de l’alerte à Copilot.</span></label>
+        <label class="consent-option"><input id="shareMedia" type="checkbox" disabled><span data-i18n="shareMedia">J’autorise aussi l’envoi des photos, audios ou vidéos à Copilot.</span></label>
+        <label class="sr-only" for="copilotQuestion" data-i18n="questionLabel">Votre question à Copilot</label>
+        <textarea id="copilotQuestion" maxlength="500" rows="2" data-i18n-placeholder="copilotPlaceholder" placeholder="Ex. : Aide-moi à résumer cette alerte."></textarea>
+        <button class="button copilot-button" id="askCopilot" type="button"><span aria-hidden="true">✦</span><span data-i18n="askCopilot">Demander à Copilot</span></button>
+        <p class="copilot-status" id="copilotStatus" role="status" aria-live="polite"></p>
+        <div class="copilot-answer" id="copilotAnswer" aria-live="polite" hidden></div>
+      </div>
+    </section>
+    <dialog class="recorder-dialog" id="recorderDialog" aria-labelledby="recorderTitle">
+      <div class="recorder-content">
+        <h2 id="recorderTitle" data-i18n="recorderTitle">Enregistrement</h2>
+        <video id="recorderPreview" autoplay muted playsinline hidden></video>
+        <div class="audio-indicator" id="audioIndicator" aria-hidden="true">●</div>
+        <p id="recorderStatus" role="status" aria-live="polite" data-i18n="recordingReady">Prêt quand vous l’êtes.</p>
+        <div class="recorder-actions">
+          <button type="button" class="button button-submit" id="stopRecording" data-i18n="stopRecording">Terminer</button>
+          <button type="button" class="text-button" id="cancelRecording" data-i18n="cancelRecording">Annuler</button>
+        </div>
+      </div>
+    </dialog>
+    <nav class="mobile-dock" aria-label="Navigation principale">
+      <a href="#welcome"><span aria-hidden="true">⌂</span><span data-i18n="navHome">Accueil</span></a>
+      <button id="mobileLocate" type="button"><span aria-hidden="true">⌖</span><span data-i18n="navMap">Carte</span></button>
+      <a href="#report"><span aria-hidden="true">＋</span><span data-i18n="navReport">Alerter</span></a>
+      <a href="#awareness"><span aria-hidden="true">✳</span><span data-i18n="navTips">Conseils</span></a>
+    </nav>
+    <footer><span class="footer-brand">Rewmi <span aria-hidden="true">♡</span></span><span data-i18n="footerNote">Une communauté plus attentive commence par un geste simple.</span><a href="/README" id="safetyLink" data-i18n="safetyInfo">Sécurité & confidentialité</a></footer>
+  </main>
+  <script src="/app.js?v=copilot-agent-live" defer></script>
+</body>
+</html>

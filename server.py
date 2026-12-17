@@ -275,7 +275,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def local_request(self):
         host = self.headers.get("Host", "").split(":", 1)[0].strip("[]").lower()
-        return host in {"127.0.0.1", "localhost", "::1"}
+        return (
+            host in {"127.0.0.1", "localhost", "::1"}
+            or host.endswith(".devtunnels.ms")
+            or host.endswith(".eun1.devtunnels.ms")
+        )
 
     def check_write_request(self):
         if not self.local_request():
@@ -283,7 +287,9 @@ class Handler(BaseHTTPRequestHandler):
             return False
         origin = self.headers.get("Origin")
         if origin:
-            expected = f"http://{self.headers.get('Host', '')}"
+            host = self.headers.get("Host", "")
+            scheme = "https" if host.lower().endswith(".devtunnels.ms") else "http"
+            expected = f"{scheme}://{host}"
             if origin.rstrip("/") != expected.rstrip("/"):
                 self.respond(403, {"error": "Origine de requête non autorisée."})
                 return False
